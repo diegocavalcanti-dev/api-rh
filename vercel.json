@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "api/colaboradores/*.js", "use": "@vercel/node" },
+    { "src": "api/colaboradores/colaboradores/[id].js", "use": "@vercel/node" }
+  ],
+  "routes": [
+    {
+      "src": "/api/colaboradores/colaboradores",
+      "dest": "/api/colaboradores/colaboradores.js"
+    },
+    {
+      "src": "/api/colaboradores/colaboradores/(\\d+)",
+      "dest": "/api/colaboradores/colaboradores/[id].js"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/public/$1"
+    }
+  ]
+}
